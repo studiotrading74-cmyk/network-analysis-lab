@@ -16,6 +16,7 @@ e l'analisi del traffico, applicati su rete locale reale.
 
 ### 1.1 Ping Scan – Discovery host attivi
 **Comando:** `nmap -sn 192.168.1.0/24`
+![Ping Scan](zenmap_ping_scan.jpg)
 
 Scansione dell'intera subnet locale per identificare gli host attivi.
 Risultato: 2 host trovati su 256 indirizzi in 8.49 secondi.
@@ -29,6 +30,8 @@ Android/iOS moderni, che impedisce il rilevamento tramite ping scan.
 ### 1.2 Quick Scan
 **Comando:** `nmap -T4 -F 192.168.1.52`
 
+![Quick Scan](zenmap_quick_scan.jpg)
+
 Scansione rapida delle porte più comuni. Porte aperte rilevate:
 - `135/tcp` – msrpc
 - `139/tcp` – netbios-ssn
@@ -36,6 +39,9 @@ Scansione rapida delle porte più comuni. Porte aperte rilevate:
 
 ### 1.3 Intense Scan
 **Comando:** `nmap -T4 -A -v 192.168.1.52`
+
+![Intense Scan 1](zenmap_intense_scan_1.jpg)
+![Intense Scan 2](zenmap_intense_scan_2.jpg)
 
 Scansione completa con OS detection, service version detection e 
 NSE scripts. Risultati principali:
@@ -56,6 +62,8 @@ una superficie di attacco da monitorare.
 ### 2.1 Traffico HTTPS (TLS)
 **Filtro:** `tcp.port==443`
 
+![Wireshark HTTPS TLS](wireshark_https_tls.jpg)
+
 Cattura di traffico HTTPS in uscita verso Amazon AWS (`174.129.244.210`)
 e CDN esterni. Il protocollo utilizzato è TLSv1.2.
 
@@ -66,6 +74,8 @@ esattamente la funzione della crittografia end-to-end.
 
 ### 2.2 Traffico DNS
 **Filtro:** `dns`
+
+![Wireshark DNS](wireshark_dns.jpg)
 
 Cattura delle query DNS generate dalla navigazione verso google.com.
 Il DNS viaggia in chiaro sulla porta 53 — è possibile leggere 
